@@ -10,13 +10,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.util.DigestUtils;
 
-
-
 @SpringBootApplication
 public class DemoApplication {
 
-	private static String contraseña = "AD345678";
-	private static final String PEPPER = "SecretPepper123";
+	private static String contraseña = "Uni_2026";
+	private static final String PEPPER = "PeiperSecret123";
 
 	public static void main(String[] args) {
 		SpringApplication.run(DemoApplication.class, args);
@@ -32,8 +30,6 @@ public class DemoApplication {
 		registroConSaltPepper(contraseña);
 
 	}
-
-	
 
 	public static void cifradoMD5(String c){
 		String hash = DigestUtils.md5DigestAsHex(c.getBytes(StandardCharsets.UTF_8));
@@ -81,7 +77,7 @@ public class DemoApplication {
     for (byte b : bytes) {
         hex.append(String.format("%02x", b));
     }
-    	return hex.toString();
+    return hex.toString();
 	}
 
 	public static void registroConSaltPepper(String password){
@@ -97,10 +93,5 @@ public class DemoApplication {
 		System.out.println("Salt : " + salt);
 		System.out.println("Pepper : " + PEPPER);
 
-
 	}
-
-
-
-
 }
